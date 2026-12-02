@@ -6,9 +6,13 @@
   <meta name="theme-color" content="#f6f7f2">
   <meta name="description" content="Pratique a votação eletrônica em um simulador educativo com candidatos fictícios.">
   <title>Voto Consciente | Simulador de votação</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="urna.js" defer></script>
-  <script src="app.js" defer></script>
+  <link rel="preload" as="image" href="fotos/ana-ipe.webp">
+  <link rel="preload" as="image" href="fotos/lucas-sol.webp">
+  <link rel="preload" as="image" href="fotos/marina-ipe.webp">
+  <link rel="preload" as="image" href="fotos/rafael-sol.webp">
+  <link rel="stylesheet" href="styles.css?v=fotos-1">
+  <script src="urna.js?v=fotos-1" defer></script>
+  <script src="app.js?v=fotos-1" defer></script>
 </head>
 <body>
   <a class="skip" href="#simulador">Ir para a urna</a>
@@ -81,13 +85,14 @@
         </div>
         <ul id="candidate-list"></ul>
         <p id="candidate-note" class="aside-note">Escolha um número da lista e digite no teclado da urna.</p>
+        <p class="portrait-note">Retratos de personagens fictícios, gerados por IA.</p>
       </aside>
     </section>
 
     <section id="guia" class="guide" aria-labelledby="guide-title">
       <h2 id="guide-title">Como votar</h2>
       <div class="guide-grid">
-        <article><span class="guide-icon green" aria-hidden="true">✓</span><h3>Voto em candidato</h3><p>Digite todos os dígitos, confira o nome na tela e aperte <strong>Confirma</strong>. Para apagar a escolha antes de confirmar, aperte <strong>Corrige</strong>.</p></article>
+        <article><span class="guide-icon green" aria-hidden="true">✓</span><h3>Voto em candidato</h3><p>Digite todos os dígitos, confira o nome e a foto na tela e aperte <strong>Confirma</strong>. Para apagar a escolha antes de confirmar, aperte <strong>Corrige</strong>.</p></article>
         <article><span class="guide-icon gray" aria-hidden="true">○</span><h3>Voto em branco</h3><p>Aperte <strong>Branco</strong> e depois <strong>Confirma</strong>. Você pode testar essa opção em qualquer um dos cargos.</p></article>
         <article><span class="guide-icon amber" aria-hidden="true">×</span><h3>Voto nulo</h3><p>Digite um número completo que não aparece na lista, como <strong>0000</strong> para deputado, e aperte <strong>Confirma</strong>.</p></article>
       </div>

@@ -5,15 +5,15 @@ const Urna = (() => {
     {
       id: 'deputado', title: 'Deputado federal', digits: 4,
       candidates: [
-        { number: '9101', name: 'Ana do Ipê', party: 'Partido do Ipê', color: 'moon' },
-        { number: '9202', name: 'Lucas do Sol', party: 'Partido do Sol', color: 'sun' },
+        { number: '9101', name: 'Ana do Ipê', party: 'Partido do Ipê', photo: 'fotos/ana-ipe.webp' },
+        { number: '9202', name: 'Lucas do Sol', party: 'Partido do Sol', photo: 'fotos/lucas-sol.webp' },
       ],
     },
     {
       id: 'presidente', title: 'Presidente', digits: 2,
       candidates: [
-        { number: '91', name: 'Marina do Ipê', party: 'Partido do Ipê', color: 'moon' },
-        { number: '92', name: 'Rafael do Sol', party: 'Partido do Sol', color: 'sun' },
+        { number: '91', name: 'Marina do Ipê', party: 'Partido do Ipê', photo: 'fotos/marina-ipe.webp' },
+        { number: '92', name: 'Rafael do Sol', party: 'Partido do Sol', photo: 'fotos/rafael-sol.webp' },
       ],
     },
   ];

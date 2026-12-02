@@ -4,11 +4,6 @@ const get = (id) => document.getElementById(id);
 const keys = [...document.querySelectorAll('[data-key]')];
 let session = new Urna.SessaoVotacao();
 
-function initials(name) {
-  const words = name.split(' ');
-  return words[0][0] + words.at(-1)[0];
-}
-
 function renderOffice() {
   const office = session.office;
   get('ballot').hidden = session.ended;
@@ -34,7 +29,7 @@ function renderOffice() {
     get('candidate-note').textContent = 'Escolha um número da lista e digite no teclado da urna.';
     get('candidate-list').innerHTML = office.candidates.map((candidate) => `
       <li>
-        <span class="avatar ${candidate.color}" aria-hidden="true">${initials(candidate.name)}</span>
+        <img class="candidate-thumbnail" src="${candidate.photo}" alt="" width="52" height="52" decoding="async">
         <div><strong>${candidate.name}</strong><span>${candidate.party}</span></div>
         <b class="candidate-number">${candidate.number}</b>
       </li>`).join('');
@@ -48,7 +43,12 @@ function renderInput() {
   get('white-key').disabled = session.ended || session.blank;
   get('correct-key').disabled = session.ended || (!session.digits && !session.blank);
   get('confirm-key').disabled = !session.canConfirm;
-  if (session.ended) return;
+  const preview = get('candidate-preview');
+  preview.classList.toggle('has-candidate', !session.ended && !session.blank && Boolean(session.candidate));
+  if (session.ended) {
+    preview.replaceChildren();
+    return;
+  }
 
   const digitBoxes = get('digits');
   digitBoxes.hidden = session.blank;
@@ -58,15 +58,22 @@ function renderInput() {
     return `<span class="digit${active ? ' active' : ''}">${value}</span>`;
   }).join('');
 
-  const preview = get('candidate-preview');
   const hint = get('screen-hint');
   if (session.blank) {
     preview.innerHTML = '<strong>Voto em branco</strong>';
     hint.textContent = 'Confirme o voto em branco ou aperte Corrige.';
   } else if (session.candidate) {
-    const { name, party } = session.candidate;
-    preview.innerHTML = `<span class="sr-only">Número ${session.digits}. </span><strong>${name}</strong><span>${party}</span>`;
-    hint.textContent = 'Confira o nome e aperte Confirma ou Corrige.';
+    const { name, party, photo } = session.candidate;
+    preview.innerHTML = `
+      <div class="candidate-details">
+        <span class="sr-only">Número ${session.digits}. </span>
+        <strong>${name}</strong><span>${party}</span>
+      </div>
+      <figure class="candidate-portrait">
+        <img src="${photo}" alt="Retrato fictício de ${name}" width="112" height="112" decoding="async">
+        <figcaption>Candidato fictício</figcaption>
+      </figure>`;
+    hint.textContent = 'Confira o nome, a foto e aperte Confirma ou Corrige.';
   } else if (session.canConfirm) {
     preview.innerHTML = `<span class="sr-only">Número ${session.digits}. </span><strong>Voto nulo</strong><span>Número sem candidato cadastrado.</span>`;
     hint.textContent = 'Confirme o voto nulo ou aperte Corrige.';
